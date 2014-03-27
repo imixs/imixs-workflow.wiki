@@ -154,3 +154,9 @@ Select the 'Staging Repositories' and select your current release.
 Click to the "close" command to close the staging artifact - this can take some minutes.
 Refresh the view and click to the "release" command to release the staging
 The Release should be published during the next 6 hours
+
+**6) push master branch and update developer branch**
+
+Finally you need to push the changes of your local git repository made by maven to the GitHub repoistory. Use the git push command. 
+
+Now your new release is taged and availalbe on GitHub and you can switch back to your developer branch. There you need to merge the new release from the master branch!
