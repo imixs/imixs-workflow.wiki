@@ -1,6 +1,6 @@
 The Imixs Workflow Project consists of different subprojects components with different releases. The following section gives an overview how release management and versioning is handled in this project.
 
-# The Release Number
+## The Release Number
 The release Number is separated into three digits.
 
 ```
@@ -9,17 +9,17 @@ The release Number is separated into three digits.
   |  |-------- major version 
   |-------------- main version
 ```
-## Main Version
+### Main Version
 The main version number indicates the general main release of the imixs workflow. This number did not change very often. Typical this number will be increase when a gerenal redesign of the Imixs-Workflow-API is done.
 
 You can not mix artifacts or components with different main versions!
 
-## Major Version
+### Major Version
 The major version number is for general grouping the different artifacts and modules. Major versions are often started when a new technolgie is used or a main technology changed. For example switching from JEE5 to JEE6 can lead to an increase of the version number. As we use Maven as the general build and configuration framework major versions are typical reflected in dependencies. So for example the Imixs-Workflow-JEE-Impl depends on the Imixs-Workflow-JEE with the same major version.
 
 You should not mix artifacts or components with different major versions.
 
-## Minor Version
+### Minor Version
 The minor version number is for bug fixes, enhancements and feature requests. If possible artifacts and components with different minor versions should work togehter.</p>
 
 # The Release Management
@@ -50,7 +50,7 @@ General access to the snapshot releases and staging database:
 http://oss.sonatype.org
 
 
-# How to promote a new release
+## How to promote a new release
 
 The following brief instruction describes how to promote a new release based on the maven release plugin.
 
