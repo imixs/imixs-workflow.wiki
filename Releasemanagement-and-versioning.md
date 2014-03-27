@@ -148,8 +148,9 @@ Uno changes to the pom.xml - in most cases the version should be replaced with t
 
 **5) check staging repository**
 
-This step is only necessary if step 5 was performed. A imixs artefact is typically release during the prepare phase into the sonatype maven central repository. You need finally check the http://oss.sonatype.org staging repository and 'close' and 'release' your artefact manually using the sonatype frontend.
+This step is only necessary if step 4 was performed. A imixs artefact is typically release during the prepare phase into the sonatype maven central repository. You need finally check the http://oss.sonatype.org staging repository and 'close' and 'release' your artefact manually using the sonatype frontend.
 
-Click to the "close" command to close the staging artifact
-Click to the "release" command to release the staging
+Select the 'Staging Repositories' and select your current release.
+Click to the "close" command to close the staging artifact - this can take some minutes.
+Refresh the view and click to the "release" command to release the staging
 The Release should be published during the next 6 hours
