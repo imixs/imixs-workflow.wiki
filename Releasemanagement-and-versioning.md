@@ -1,4 +1,4 @@
-The Imixs Workflow Project consists of different subprojects components with different releases. The following section gives an overview how release management and versioning is handled in this project.
+The Imixs Workflow Project consists of different submodules managed by a maven parent project. The following section gives an overview how release management and versioning is handled in this project.
 
 ## The Release Number
 The release Number is separated into three digits.
@@ -24,7 +24,7 @@ The minor version number is for bug fixes, enhancements and feature requests. If
 
 # The Release Management
 
-Since version 2.1.0 the release management process is managed through the  configuration and build framework Maven. Each subproject of the Imixs Workflow project contains a release management section in its pom.xml based on the maven-release-plugin. So the process of promoting a new release is a half automated process controlled by the Maven release plugin. See the brief instruction below.
+Since version 2.1.0 the release management process is managed through the  configuration and build framework Maven. The release management is manged by the parent pom.xml. The process of promoting a new release is a half automated process controlled by the Maven release plugin. See the brief instruction below.
 
 The results are distributed to the follwoing repository locations with can be added to the settings.xml file of your maven setup:
 
@@ -52,19 +52,22 @@ http://oss.sonatype.org
 
 ## How to promote a new release
 
-The following brief instruction describes how to promote a new release based on the maven release plugin.
+The following brief instruction describes how to promote a new release based on the maven release plugin configured in the parent pom.xml.
 
 **1.) preparing the pom.xml**
 First of all the pom.xml of the subproject should fulfill all necesary informations to be deployed to the maven central repository Read details: https://docs.sonatype.com/display/NX/OSS+Repository+Hosting
 
 Important informations are the scm tag and the maven-release-plugin configuration
 
-The scm uris should point to the trunk folder of the subproject. E.g:
+The scm uris should point to the master branch of the project:
 
 ```
- scm:svn:https://svn.java.net/svn/imixs-workflow~svn/imixs-workflow-XXXX/trunk
+	<scm>
+		<connection>scm:git:git://github.com/imixs/imixs-workflow</connection>
+		<developerConnection>scm:git:git://github.com/imixs/imixs-workflow</developerConnection>
+		<url>https://github.com/imixs/imixs-workflow/</url>
+	</scm>
 ```
-where XXXX is the name of the subproject
 
 Next the maven-release-plugin should provide the configruation tags Base and mavenExecutorId. The tag Base should point to the tags folder. E.g.:
 
