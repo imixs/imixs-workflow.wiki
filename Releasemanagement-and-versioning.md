@@ -55,6 +55,7 @@ http://oss.sonatype.org
 The following brief instruction describes how to promote a new release based on the maven release plugin configured in the parent pom.xml.
 
 **1.) preparing the pom.xml**
+
 First of all the pom.xml of the subproject should fulfill all necesary informations to be deployed to the maven central repository Read details: https://docs.sonatype.com/display/NX/OSS+Repository+Hosting
 
 Important informations are the scm tag and the maven-release-plugin configuration
@@ -101,9 +102,11 @@ The pom.xml is already configured so manual changes should not be necessary.
 
 
 **2) Merge master branch**
+
 After pom.xml is updated the project should be comited and merged into the GitHub master branch.
 
 **3) prepare release (tag a version)**
+
 This step prepares a new tag and update the current snapshot realease. This can be used for all kinds of maven artefacts, even if the artefact is not released in a maven repository like the sonatype maven central repository. Some of the Imixs modules (e.g. imixs-script) are not part of the maven central repository. In this case only this step is necessary to create a new snapshot version.
 
 After project settings (pom.xml) are verified and data is synchronized with GitHub use the mvn tool from a command line. Do not! use the eclipse maven plugin m2eclipse because interactive mode is not working reliable From a command line perform the following mvn goals:
@@ -116,6 +119,7 @@ After project settings (pom.xml) are verified and data is synchronized with GitH
 This will tag the current snapshot and update the snapshot release. The user and password can be left by during release:prepare command if you provide these informations in you settings.xml file in the server section.
 
 **4) promote release**
+
 After step 4 was sucessfull and !only! if your artefact should be released into a maven repository (as for the most imixs artefacts) this step performs a release. Between prepare and perform you should check the svn tags/ folder of the subproject. It should be updated with the release. Also the pom.xml should be updated to the next snapshot version automatically. From a command line perform the following mvn goals:
 
 ```
@@ -141,6 +145,7 @@ Next remove the generated new tag version
 Uno changes to the pom.xml - in most cases the version should be replaced with the old snapshot version. After all you can repeat the steps explained before.
 
 **5) check staging repository**
+
 This step is only necessary if step 5 was performed. A imixs artefact is typically release during the prepare phase into the sonatype maven central repository. You need finally check the http://oss.sonatype.org staging repository and 'close' and 'release' your artefact manually using the sonatype frontend.
 
 Click to the "close" command to close the staging artifact
