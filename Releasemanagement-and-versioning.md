@@ -113,26 +113,28 @@ After project settings (pom.xml) are verified and data is synchronized with GitH
 
 ```
  mvn clean
- mvn release:prepare -Duser=xxxx -Dpassword=yyyy
+ mvn release:prepare
 ```
 
 This will tag the current snapshot and update the snapshot release. The user and password can be left by during release:prepare command if you provide these informations in you settings.xml file in the server section.
+
+If a problem occurs changes on the pom.xml files were already be comited into your local repository. To undo this commit triggered by maven you can use the following git command
+
+```
+ git reset --hard HEAD~1
+```
+
+Verify your local git workspace. It could happen that maven also had added some version files which mybe should be removed manually.
 
 **4) promote release**
 
 After step 4 was sucessfull and !only! if your artefact should be released into a maven repository (as for the most imixs artefacts) this step performs a release. Between prepare and perform you should check the svn tags/ folder of the subproject. It should be updated with the release. Also the pom.xml should be updated to the next snapshot version automatically. From a command line perform the following mvn goals:
 
 ```
- mvn release:perform
+ mvn release:perform -Darguments=-Dgpg.passphrase="SECRET"
 ```
 
-For the release:perform phase you need a gpg key. See Making GPG keys.
-
-If you were not prompted during release:perform to enter your gpg passphrase you can also use the following command to provide maven with your gpg password:
-
-```
- mvn release:perform -Darguments=-Dgpg.passphrase="xxxxxx"
-```
+where SECRET is the gpg passphrase. 
 
 The gpg key is typical stored in the users home directory (for Linux .~/gnugp) If a problem occurs first clean the release:
 
