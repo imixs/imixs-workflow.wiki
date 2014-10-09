@@ -126,7 +126,7 @@ Verify your local git workspace. It could happen that maven also had added some 
 
 **4) promote release**
 
-After step 4 was sucessfull and !only! if your artefact should be released into a maven repository (as for the most imixs artefacts) this step performs a release. Between prepare and perform you should check the svn tags/ folder of the subproject. It should be updated with the release. Also the pom.xml should be updated to the next snapshot version automatically. From a command line perform the following mvn goals:
+After step 3 was sucessfull and !only! if your artefact should be released into a maven repository (as for the most imixs artefacts) this step performs a release. Between prepare and perform you should check the sources of the project. The pom.xml should be updated to the next snapshot version automatically. From a command line perform the following mvn goals:
 
 ```
  mvn release:perform -Darguments=-Dgpg.passphrase="SECRET"
