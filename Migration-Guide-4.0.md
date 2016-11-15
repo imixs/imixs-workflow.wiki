@@ -1,5 +1,3 @@
-# Migration Guide 4.0
-
 This document contains migration notes about the migration from Imixs-Workflow version 3.x to version 4.x.
 
 With version 4.0.0 a new database schema was introduced. Data is now only stored in one table named 'DOCUMENT' 
