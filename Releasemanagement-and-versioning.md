@@ -111,7 +111,7 @@ After project settings (pom.xml) are verified and data is synchronized with GitH
 
 ```
  mvn clean
- mvn release:prepare
+ mvn -Dusername=your_github_username -Dpassword release:prepare
 ```
 
 This will tag the current snapshot and update the snapshot release. The user and password can be left by during release:prepare command if you provide these informations in you settings.xml file in the server section.
