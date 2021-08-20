@@ -63,9 +63,9 @@ The following brief instruction describes how to promote a new release based on 
 The Maven Release Plugin is used to automate the changes to the Maven POM files, sanity checks, the SCM operations required and the actual deployment execution.
 The parent pom.xml file is already configured so manual changes should not be necessary.
 
-With the SCM connection configured correctly you can perform a release deployment to OSSRH with
+With the SCM connection configured correctly via SSH you can perform a release deployment to OSSRH with
 
-    mvn release:clean release:prepare -DautoVersionSubmodules=true -Dusername=GITHUB_USERID -Dpassword=GITHUB_PASSWORD
+    mvn release:clean release:prepare -DautoVersionSubmodules=true
 
 by answering the prompts for versions and tags, followed by
 
